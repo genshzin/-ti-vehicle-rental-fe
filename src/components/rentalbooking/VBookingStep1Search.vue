@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { onMounted, watch } from 'vue'
 import { useListStore } from '../../stores/list/list.store'
+import { useVehicleStore } from '../../stores/vehicle/vehicle.store'
 import VInput from '../common/VInput.vue'
 import VSelect from '../common/VSelect.vue'
 import VCheckbox from '../common/VCheckbox.vue'
@@ -14,10 +15,24 @@ const props = defineProps<{
 const emit = defineEmits(['update:modelValue', 'search'])
 
 const listStore = useListStore()
+const vehicleStore = useVehicleStore()
 
 onMounted(() => {
   listStore.fetchLocations()
 })
+
+// Watch for form changes and clear results if form is essentially empty
+watch(() => props.modelValue, (newValue) => {
+  const isEmpty = !newValue.pickUpLocation || 
+                  !newValue.dropOffLocation || 
+                  !newValue.pickUpTime || 
+                  !newValue.dropOffTime ||
+                  !newValue.capacityNeeded
+  
+  if (isEmpty && vehicleStore.availableVehicles.length > 0) {
+    vehicleStore.clearSearchResults()
+  }
+}, { deep: true })
 
 const handleSearch = () => {
   emit('search', props.modelValue)

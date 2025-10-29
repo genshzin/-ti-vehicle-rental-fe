@@ -147,5 +147,9 @@ export const useVehicleStore = defineStore('vehicle', {
         this.loading = false;
       }
     },
+
+    clearSearchResults() {
+      this.availableVehicles = [];
+    },
   },
 });

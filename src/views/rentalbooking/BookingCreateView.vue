@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useVehicleStore } from '../../stores/vehicle/vehicle.store'
 import { useBookingStore } from '../../stores/rentalbooking/rental.booking.store'
@@ -36,6 +36,12 @@ const formatCurrency = (amount: number) => {
   }).format(amount)
 }
 
+onMounted(() => {
+  // Clear search results when starting a fresh booking
+  vehicleStore.clearSearchResults()
+  selectedVehicle.value = null
+})
+
 const handleSearch = async (params: VehicleSearchRequest) => {
   await vehicleStore.searchVehicles(params)
 }
@@ -53,6 +59,7 @@ const proceedToAddOns = () => {
 const goBackToSearch = () => {
   currentStep.value = 1
   selectedVehicle.value = null
+  // Don't clear search results when going back from add-ons
 }
 
 const saveBooking = async () => {
