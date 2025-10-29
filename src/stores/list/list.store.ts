@@ -12,6 +12,17 @@ export const useListStore = defineStore('list', {
     rentalVendors: [] as RentalVendorList,
     loading: false,
     error: null as string | null,
+    vehicleTypes: [] as { label: string; value: string }[],
+    transmissionTypes: [
+      { label: 'Manual', value: 'Manual' },
+      { label: 'Automatic', value: 'Automatic' }
+    ] as { label: string; value: string }[],
+    fuelTypes: [
+      { label: 'Bensin', value: 'Bensin' },
+      { label: 'Diesel', value: 'Diesel' },
+      { label: 'Listrik', value: 'Listrik' },
+      { label: 'Hybrid', value: 'Hybrid' }
+    ] as { label: string; value: string }[],
   }),
   actions: {
     async fetchLocations() {
@@ -59,7 +70,6 @@ export const useListStore = defineStore('list', {
     
     async fetchAllLists() {
       this.loading = true;
-      toast.info('Memuat data pendukung...');
       await Promise.all([
         this.fetchLocations(),
         this.fetchAddOns(),

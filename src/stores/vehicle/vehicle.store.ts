@@ -77,8 +77,8 @@ export const useVehicleStore = defineStore('vehicle', {
         toast.success('Kendaraan baru berhasil dibuat');
         return response.data.data;
       } catch (error: any) {
-        this.error = error instanceof Error ? error.message : 'Unknown error';
-        toast.error(`Error membuat kendaraan: ${error.response?.data?.message || this.error}`);
+        this.error = error.response?.data?.message || (error instanceof Error ? error.message : 'Unknown error');
+        toast.error(this.error ?? 'Unknown error');
         return null;
       } finally {
         this.loading = false;

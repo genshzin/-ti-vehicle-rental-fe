@@ -104,7 +104,7 @@ const handleViewDetail = (vehicleId: string) => {
 }
 
 const handleAddNewVehicle = () => {
-  
+  router.push({ name: 'VehicleCreate' })
 }
 
 onMounted(() => {

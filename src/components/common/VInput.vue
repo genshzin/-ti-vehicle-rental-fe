@@ -1,8 +1,8 @@
 <script setup lang="ts">
 interface Props {
-  modelValue: string
+  modelValue: string | number
   placeholder?: string
-  type?: 'text' | 'search' | 'email' | 'password'
+  type?: 'text' | 'search' | 'email' | 'password' | 'number'
   disabled?: boolean
 }
 
@@ -13,12 +13,16 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const emit = defineEmits<{
-  'update:modelValue': [value: string]
+  'update:modelValue': [value: string | number]
 }>()
 
 const handleInput = (event: Event) => {
   const target = event.target as HTMLInputElement
-  emit('update:modelValue', target.value)
+  if (props.type === 'number') {
+    emit('update:modelValue', target.value ? Number(target.value) : 0)
+  } else {
+    emit('update:modelValue', target.value)
+  }
 }
 </script>
 
