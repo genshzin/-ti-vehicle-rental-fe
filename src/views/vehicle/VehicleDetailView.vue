@@ -1,15 +1,19 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useVehicleStore } from '../../stores/vehicle/vehicle.store'
 import VCard from '../../components/common/VCard.vue'
 import VDetailItem from '../../components/common/VDetailItem.vue'
 import VButton from '../../components/common/VButton.vue'
 import VBadge from '../../components/common/VBadge.vue'
+import VBaseModal from '../../components/common/VBaseModal.vue'
 
 const route = useRoute()
 const router = useRouter()
 const vehicleStore = useVehicleStore()
+
+const showDeleteConfirm = ref(false)
+const showDeleteSuccess = ref(false)
 
 onMounted(() => {
   if (route.params.id) {
@@ -27,14 +31,23 @@ function handleUpdate() {
   router.push({ name: 'VehicleUpdate', params: { id: vehicle.value?.id } })
 }
 
-async function handleDelete() {
+function openDeleteConfirm() {
+  showDeleteConfirm.value = true
+}
+
+async function confirmDelete() {
   if (vehicle.value?.id) {
-    const confirmed = confirm('Yakin ingin menghapus kendaraan ini?')
-    if (confirmed) {
-      const success = await vehicleStore.deleteVehicle(vehicle.value.id)
-      if (success) goBack()
+    showDeleteConfirm.value = false
+    const success = await vehicleStore.deleteVehicle(vehicle.value.id)
+    if (success) {
+      showDeleteSuccess.value = true
     }
   }
+}
+
+function goBackFromSuccess() {
+  showDeleteSuccess.value = false
+  goBack()
 }
 </script>
 
@@ -46,7 +59,7 @@ async function handleDelete() {
           <div class="text-xl font-semibold">Vehicle Details</div>
           <div class="flex gap-2">
             <VButton variant="success" @click="handleUpdate">Update Vehicle Details</VButton>
-            <VButton variant="danger" @click="handleDelete">Delete Vehicle</VButton>
+            <VButton variant="danger" @click="openDeleteConfirm">Delete Vehicle</VButton>
           </div>
         </div>
       </template>
@@ -93,5 +106,64 @@ async function handleDelete() {
         </div>
       </template>
     </VCard>
+
+    <VBaseModal
+      :open="showDeleteConfirm"
+      @update:open="showDeleteConfirm = $event"
+      title="Confirm Delete"
+      size="sm"
+    >
+      <div class="text-gray-600">
+        <p class="mb-2">Apakah Anda yakin ingin menghapus kendaraan ini?</p>
+        <p class="text-sm text-gray-500">{{ vehicle?.brand }} {{ vehicle?.model }} ({{ vehicle?.licencePlate }})</p>
+      </div>
+      <template #footer>
+        <VButton
+          variant="secondary"
+          @click="showDeleteConfirm = false"
+        >
+          Cancel
+        </VButton>
+        <VButton
+          variant="danger"
+          @click="confirmDelete"
+        >
+          Delete
+        </VButton>
+      </template>
+    </VBaseModal>
+
+\    <VBaseModal
+      :open="showDeleteSuccess"
+      @update:open="showDeleteSuccess = $event"
+      title="Delete Success"
+      size="sm"
+    >
+      <div class="text-center">
+        <div class="mb-4 flex justify-center">
+          <div class="rounded-full bg-green-100 p-3">
+            <svg class="h-6 w-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M5 13l4 4L19 7"
+              ></path>
+            </svg>
+          </div>
+        </div>
+        <p class="text-gray-700 font-semibold mb-1">Kendaraan Berhasil Dihapus</p>
+        <p class="text-gray-500 text-sm">Data kendaraan telah dihapus dari sistem</p>
+      </div>
+      <template #footer>
+        <VButton
+          variant="success"
+          class="w-full"
+          @click="goBackFromSuccess"
+        >
+          Kembali ke Daftar
+        </VButton>
+      </template>
+    </VBaseModal>
   </div>
 </template>
