@@ -54,7 +54,7 @@ const router = createRouter({
     },
     {
       path: '/bookings/:id/update',
-      name: 'BookingUpdate',
+      name: 'BookingUpdateDetails',
       component: BookingUpdateDetailsView,
     },
   ],

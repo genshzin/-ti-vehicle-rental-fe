@@ -124,13 +124,17 @@ export const useVehicleStore = defineStore('vehicle', {
     },
 
     
-    async searchVehicles(searchParams: VehicleSearchRequest) {
+    async searchVehicles(searchParams: VehicleSearchRequest, excludeBookingId?: string) {
       this.loading = true;
       this.error = null;
       this.availableVehicles = []; 
       try {
+        const url = excludeBookingId
+          ? `${baseVehicleUrl}/search?excludeBookingId=${excludeBookingId}`
+          : `${baseVehicleUrl}/search`;
+
         const response = await axios.post<CommonResponseInterface<AvailableVehicle[]>>(
-          `${baseVehicleUrl}/search`,
+          url,
           searchParams
         );
         this.availableVehicles = response.data.data;

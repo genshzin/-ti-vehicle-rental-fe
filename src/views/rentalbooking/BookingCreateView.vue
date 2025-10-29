@@ -37,7 +37,6 @@ const formatCurrency = (amount: number) => {
 }
 
 onMounted(() => {
-  // Clear search results when starting a fresh booking
   vehicleStore.clearSearchResults()
   selectedVehicle.value = null
 })
@@ -59,7 +58,6 @@ const proceedToAddOns = () => {
 const goBackToSearch = () => {
   currentStep.value = 1
   selectedVehicle.value = null
-  // Don't clear search results when going back from add-ons
 }
 
 const saveBooking = async () => {

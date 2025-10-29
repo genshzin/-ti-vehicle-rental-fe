@@ -63,7 +63,7 @@ function goBack() {
 }
 
 function handleUpdateBooking() {
-  router.push({ name: 'BookingUpdate', params: { id: booking.value?.id } })
+  router.push({ name: 'BookingUpdateDetails', params: { id: booking.value?.id } })
 }
 
 function handleUpdateAddOns() {
