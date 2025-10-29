@@ -21,7 +21,6 @@ onMounted(() => {
   listStore.fetchLocations()
 })
 
-// Watch for form changes and clear results if form is essentially empty
 watch(() => props.modelValue, (newValue) => {
   const isEmpty = !newValue.pickUpLocation || 
                   !newValue.dropOffLocation || 

@@ -200,7 +200,7 @@ function goToVehicleDetail(vehicleId: string) {
       @update:open="showDeleteSuccess = $event"
       title="Cancel Success"
       size="sm"
-      :closeable="false"
+      :closable="false"
     >
       <div class="text-center">
         <div class="mb-4 flex justify-center">
