@@ -15,6 +15,8 @@ const bookingStore = useBookingStore()
 const listStore = useListStore()
 
 const showAddOnsModal = ref(false)
+const showDeleteConfirm = ref(false)
+const showDeleteSuccess = ref(false)
 
 onMounted(async () => {
   if (route.params.id) {
@@ -71,7 +73,22 @@ function handleUpdateStatus() {
 }
 
 function handleCancelBooking() {
-  
+  showDeleteConfirm.value = true
+}
+
+async function confirmDeleteBooking() {
+  if (booking.value?.id) {
+    showDeleteConfirm.value = false
+    const success = await bookingStore.deleteBooking(booking.value.id)
+    if (success) {
+      showDeleteSuccess.value = true
+    }
+  }
+}
+
+function goBackFromSuccess() {
+  showDeleteSuccess.value = false
+  goBack()
 }
 
 function goToVehicleDetail(vehicleId: string) {
@@ -153,6 +170,56 @@ function goToVehicleDetail(vehicleId: string) {
       <template #footer>
         <VButton variant="secondary" @click="showAddOnsModal = false" class="w-full">
           Close
+        </VButton>
+      </template>
+    </VBaseModal>
+
+    <VBaseModal
+      :open="showDeleteConfirm"
+      @update:open="showDeleteConfirm = $event"
+      title="Confirm Cancel"
+      size="sm"
+    >
+      <div class="text-gray-600">
+        <p class="mb-2">Are you sure you want to cancel this booking?</p>
+        <p class="text-sm text-gray-500">Booking ID: {{ booking?.id }}</p>
+        <p class="text-sm text-gray-500">Vehicle: {{ booking?.vehicleId }}</p>
+      </div>
+      <template #footer>
+        <VButton variant="secondary" @click="showDeleteConfirm = false">
+          Cancel
+        </VButton>
+        <VButton variant="danger" @click="confirmDeleteBooking">
+          Confirm Cancel
+        </VButton>
+      </template>
+    </VBaseModal>
+
+    <VBaseModal
+      :open="showDeleteSuccess"
+      @update:open="showDeleteSuccess = $event"
+      title="Cancel Success"
+      size="sm"
+    >
+      <div class="text-center">
+        <div class="mb-4 flex justify-center">
+          <div class="rounded-full bg-green-100 p-3">
+            <svg class="h-6 w-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M5 13l4 4L19 7"
+              ></path>
+            </svg>
+          </div>
+        </div>
+        <p class="text-gray-700 font-semibold mb-1">Booking Successfully Cancelled</p>
+        <p class="text-gray-500 text-sm">The booking has been removed from the system.</p>
+      </div>
+      <template #footer>
+        <VButton variant="success" class="w-full" @click="goBackFromSuccess">
+          Back to List
         </VButton>
       </template>
     </VBaseModal>
