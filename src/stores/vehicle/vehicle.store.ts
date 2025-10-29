@@ -116,7 +116,7 @@ export const useVehicleStore = defineStore('vehicle', {
         return true;
       } catch (error: any) {
         this.error = error instanceof Error ? error.message : 'Unknown error';
-        toast.error(`Error menghapus kendaraan: ${error.response?.data?.message || this.error}`);
+        toast.error(`${error.response?.data?.message || this.error}`);
         return false;
       } finally {
         this.loading = false;
