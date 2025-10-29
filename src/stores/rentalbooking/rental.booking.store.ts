@@ -22,12 +22,13 @@ export const useBookingStore = defineStore('booking', {
     error: null as string | null,
   }),
   actions: {
-    
-    async fetchBookings() {
+    async fetchBookings(search?: string) {
       this.loading = true;
       this.error = null;
       try {
-        const response = await axios.get<CommonResponseInterface<Booking[]>>(baseBookingUrl);
+        const response = await axios.get<CommonResponseInterface<Booking[]>>(baseBookingUrl, {
+          params: search ? { search } : {},
+        });
         this.bookings = response.data.data;
         toast.success('Data booking berhasil dimuat');
         return response.data.data;

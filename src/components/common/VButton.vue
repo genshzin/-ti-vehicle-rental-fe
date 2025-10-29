@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 
 interface Props {
-  variant?: 'primary' | 'secondary' | 'success' | 'danger' | 'outline'
+  variant?: 'primary' | 'secondary' | 'success' | 'danger' | 'outline' | 'info'
   size?: 'sm' | 'md' | 'lg'
   disabled?: boolean
   loading?: boolean
@@ -23,7 +23,8 @@ const buttonClasses = computed(() => {
     secondary: 'bg-gray-600 text-white hover:bg-gray-700 focus:ring-gray-500',
     success: 'bg-green-600 text-white hover:bg-green-700 focus:ring-green-500',
     danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500',
-    outline: 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 focus:ring-gray-500'
+    outline: 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 focus:ring-gray-500',
+    info: 'bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500'
   }
   
   const sizes = {

@@ -13,6 +13,9 @@ const isActive = (path: string) => {
   if (path === '/vehicles' && route.path.startsWith('/vehicles')) {
     return /^\/vehicles(\/.*)?$/.test(route.path);
   }
+  if (path === '/bookings' && route.path.startsWith('/bookings')) {
+    return /^\/bookings(\/.*)?$/.test(route.path);
+  }
   return route.path === path
 }
 </script>
