@@ -2,7 +2,7 @@
 interface Props {
   modelValue: string | number
   placeholder?: string
-  type?: 'text' | 'search' | 'email' | 'password' | 'number'
+  type?: 'text' | 'search' | 'email' | 'password' | 'number' | 'datetime-local'
   disabled?: boolean
 }
 

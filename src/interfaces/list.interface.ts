@@ -6,7 +6,7 @@ export type LocationList = string[];
 /**
  * Tipe data untuk response dari GET /list/add-ons
  */
-export type AddOnList = string[];
+export type AddOnList = { name: string; price: number }[];
 
 /**
  * Tipe data untuk response dari GET /list/rental-vendors

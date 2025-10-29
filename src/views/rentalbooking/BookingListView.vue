@@ -109,7 +109,7 @@ const handleViewDetail = (bookingId: string) => {
 }
 
 const handleCreateBooking = () => {
-  
+  router.push({ name: 'BookingCreate' })
 }
 </script>
 

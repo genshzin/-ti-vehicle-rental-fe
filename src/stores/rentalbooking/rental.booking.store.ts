@@ -68,7 +68,7 @@ export const useBookingStore = defineStore('booking', {
         return response.data.data;
       } catch (error: any) {
         this.error = error instanceof Error ? error.message : 'Unknown error';
-        toast.error(`Error membuat booking: ${error.response?.data?.message || this.error}`);
+        toast.error(`${error.response?.data?.message || this.error}`);
         return null;
       } finally {
         this.loading = false;

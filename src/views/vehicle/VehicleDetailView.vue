@@ -133,11 +133,12 @@ function goBackFromSuccess() {
       </template>
     </VBaseModal>
 
-\    <VBaseModal
+    <VBaseModal
       :open="showDeleteSuccess"
       @update:open="showDeleteSuccess = $event"
       title="Delete Success"
       size="sm"
+      :closable="false"
     >
       <div class="text-center">
         <div class="mb-4 flex justify-center">
