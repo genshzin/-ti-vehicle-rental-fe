@@ -111,6 +111,10 @@ const handleViewDetail = (bookingId: string) => {
 const handleCreateBooking = () => {
   router.push({ name: 'BookingCreate' })
 }
+
+const handleStatistics = () => {
+  router.push({ name: 'BookingStatistics' })
+}
 </script>
 
 <template>
@@ -127,6 +131,7 @@ const handleCreateBooking = () => {
           </VButton>
           <VButton 
             variant="success"
+            @click="handleStatistics"
             class="sm:order-4 lg:order-2"
           >
             Statistics

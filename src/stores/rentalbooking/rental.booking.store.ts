@@ -157,16 +157,18 @@ export const useBookingStore = defineStore('booking', {
     },
     
     
-    async fetchChartData(period: 'monthly' | 'yearly', year: number) {
+    async fetchChartData(period: 'monthly' | 'quarterly', year: number) {
       this.loading = true;
       this.error = null;
       try {
-        
-        const response = await axios.get<BookingChartItem[]>(`${baseBookingUrl}/chart`, {
-          params: { period, year },
-        });
-        this.chartData = response.data;
-        return response.data;
+        const response = await axios.get<CommonResponseInterface<BookingChartItem[]>>(
+          `${baseBookingUrl}/chart`,
+          {
+            params: { period, year },
+          }
+        );
+        this.chartData = response.data.data;
+        return response.data.data;
       } catch (error: any) {
         this.error = error instanceof Error ? error.message : 'Unknown error';
         toast.error(`Error memuat data chart: ${error.response?.data?.message || this.error}`);
