@@ -34,7 +34,6 @@ watch(() => props.modelValue, (newValue) => {
 }, { deep: true })
 
 const handleSearch = () => {
-  // Validate required fields
   if (!props.modelValue.pickUpLocation || 
       !props.modelValue.dropOffLocation || 
       !props.modelValue.pickUpTime || 

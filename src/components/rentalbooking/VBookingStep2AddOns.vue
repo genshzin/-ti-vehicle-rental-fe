@@ -10,11 +10,18 @@ const props = defineProps<{
 const emit = defineEmits(['update:modelValue', 'previous', 'save'])
 
 const listStore = useListStore()
-const selectedAddOns = ref<string[]>(props.modelValue)
+const selectedAddOns = ref<string[]>([...props.modelValue])
 
 watch(selectedAddOns, (newValue) => {
   emit('update:modelValue', newValue)
 })
+
+watch(
+  () => props.modelValue,
+  (newVal) => {
+    selectedAddOns.value = [...newVal]
+  }
+)
 
 onMounted(() => {
   listStore.fetchAddOns()

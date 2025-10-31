@@ -67,6 +67,7 @@ function handleUpdateBooking() {
 }
 
 function handleUpdateAddOns() {
+  router.push({ name: 'BookingUpdateAddOns', params: { id: booking.value?.id } })
 }
 
 function handleUpdateStatus() {
