@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { useRouter, useRoute } from 'vue-router'
-import VButton from '../common/VButton.vue'
 
 const router = useRouter()
 const route = useRoute()
@@ -25,7 +24,13 @@ const isActive = (path: string) => {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-16">
         <div class="flex-shrink-0">
-          <h1 class="text-2xl font-bold text-green-600">Vehicle Rental App </h1>
+          <router-link
+            to="/"
+            class="text-2xl font-bold text-green-600 focus:outline-none bg-transparent"
+            style="background: none; border: none; padding: 0; cursor: pointer; text-decoration: none;"
+          >
+            Vehicle Rental App
+          </router-link>
         </div>
 
         <div class="hidden md:flex items-center gap-2">
