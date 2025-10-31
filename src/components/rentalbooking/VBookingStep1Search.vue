@@ -34,6 +34,14 @@ watch(() => props.modelValue, (newValue) => {
 }, { deep: true })
 
 const handleSearch = () => {
+  // Validate required fields
+  if (!props.modelValue.pickUpLocation || 
+      !props.modelValue.dropOffLocation || 
+      !props.modelValue.pickUpTime || 
+      !props.modelValue.dropOffTime ||
+      !props.modelValue.capacityNeeded) {
+    return
+  }
   emit('search', props.modelValue)
 }
 
@@ -59,6 +67,7 @@ const updateForm = (field: keyof VehicleSearchRequest, value: any) => {
       @update:model-value="updateForm('pickUpLocation', $event)"
       :options="listStore.locations.map(l => ({ value: l, label: l }))"
       placeholder="--Select--"
+      required
     />
     <VSelect
       label="Drop-off Location"
@@ -66,6 +75,7 @@ const updateForm = (field: keyof VehicleSearchRequest, value: any) => {
       @update:model-value="updateForm('dropOffLocation', $event)"
       :options="listStore.locations.map(l => ({ value: l, label: l }))"
       placeholder="--Select--"
+      required
     />
     <VInput
       label="Pick-up Time"
@@ -73,6 +83,7 @@ const updateForm = (field: keyof VehicleSearchRequest, value: any) => {
       :model-value="modelValue.pickUpTime"
       @update:model-value="updateForm('pickUpTime', $event)"
       placeholder="dd/mm/yyyy --:--"
+      required
     />
     <VInput
       label="Drop-off Time"
@@ -80,12 +91,14 @@ const updateForm = (field: keyof VehicleSearchRequest, value: any) => {
       :model-value="modelValue.dropOffTime"
       @update:model-value="updateForm('dropOffTime', $event)"
       placeholder="dd/mm/yyyy --:--"
+      required
     />
     <VInput
       label="Capacity Needed"
       type="number"
       :model-value="modelValue.capacityNeeded"
       @update:model-value="updateForm('capacityNeeded', Number($event))"
+      required
     />
 
     <div>

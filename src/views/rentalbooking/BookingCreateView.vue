@@ -97,69 +97,66 @@ const stepTitle = computed(() => {
 </script>
 
 <template>
-  <div class="mt-8">
-    <VCard :maxWidth="'600px'">
-      <div class="max-w-xl mx-auto">
-        <h2 class="text-2xl font-semibold text-gray-800 mb-2">{{ stepTitle }}</h2>
-        <hr class="mb-6" />
+  <div class="min-h-screen bg-gray-50 py-8">
+    <div class="max-w-2xl mx-auto p-6 bg-white rounded-lg shadow">
+      <h1 class="text-2xl font-bold text-green-600 mb-6 pb-2 border-b">Create a New Booking</h1>
 
-        <div v-if="currentStep === 1">
-          <div class="space-y-8">
-            <div>
-              <VBookingStep1Search v-model="searchForm" @search="handleSearch" />
+      <div v-if="currentStep === 1">
+        <div class="space-y-8">
+          <div>
+            <VBookingStep1Search v-model="searchForm" @search="handleSearch" />
+          </div>
+
+          <div>
+            <div v-if="vehicleStore.loading" class="text-center p-8">
+              <p>Searching for vehicles...</p>
             </div>
-
-            <div>
-              <div v-if="vehicleStore.loading" class="text-center p-8">
-                <p>Searching for vehicles...</p>
-              </div>
-              <div v-else-if="vehicleStore.availableVehicles.length > 0">
-                <div class="space-y-4">
-                  <div
-                    v-for="vehicle in vehicleStore.availableVehicles"
-                    :key="vehicle.id"
-                    @click="selectVehicle(vehicle)"
-                    :class="[
-                      'p-4 border rounded-lg cursor-pointer transition-all',
-                      selectedVehicle?.id === vehicle.id
-                        ? 'bg-green-50 border-green-500 ring-2 ring-green-500'
-                        : 'bg-white hover:bg-gray-50 border-gray-300'
-                    ]"
-                  >
-                    <h4 class="font-bold">{{ vehicle.brand }} {{ vehicle.model }} ({{ vehicle.type }})</h4>
-                    <p class="text-sm text-gray-600">Vendor: {{ vehicle.rentalVendorName }}</p>
-                    <p class="text-lg font-semibold text-green-600 mt-2">
-                      Total Price: {{ formatCurrency(vehicle.totalPrice) }}
-                    </p>
-                  </div>
-                </div>
-
-                <div v-if="selectedVehicle && searchForm" class="mt-6 space-y-4">
-                  <VBookingPriceSummary
-                    :total-price="selectedVehicle.totalPrice"
-                    :pick-up-time="searchForm.pickUpTime"
-                    :drop-off-time="searchForm.dropOffTime"
-                  />
-                  <VButton @click="proceedToAddOns" class="w-full" variant="info">
-                    Proceed to Add-ons
-                  </VButton>
+            <div v-else-if="vehicleStore.availableVehicles.length > 0">
+              <div class="space-y-4">
+                <div
+                  v-for="vehicle in vehicleStore.availableVehicles"
+                  :key="vehicle.id"
+                  @click="selectVehicle(vehicle)"
+                  :class="[
+                    'p-4 border rounded-lg cursor-pointer transition-all',
+                    selectedVehicle?.id === vehicle.id
+                      ? 'bg-green-50 border-gray-400 ring-2 ring-gray-400'
+                      : 'bg-white hover:bg-gray-50 border-gray-300'
+                  ]"
+                >
+                  <h4 class="font-bold">{{ vehicle.brand }} {{ vehicle.model }} ({{ vehicle.type }})</h4>
+                  <p class="text-sm text-gray-600">Vendor: {{ vehicle.rentalVendorName }}</p>
+                  <p class="text-lg font-semibold text-green-600 mt-2">
+                    Total Price: {{ formatCurrency(vehicle.totalPrice) }}
+                  </p>
                 </div>
               </div>
-              <div v-else class="text-center p-8 bg-gray-50 rounded-lg">
-                <p class="text-gray-500">Please search for a vehicle to see available options.</p>
+
+              <div v-if="selectedVehicle && searchForm" class="mt-6 space-y-4">
+                <VBookingPriceSummary
+                  :total-price="selectedVehicle.totalPrice"
+                  :pick-up-time="searchForm.pickUpTime"
+                  :drop-off-time="searchForm.dropOffTime"
+                />
+                <VButton @click="proceedToAddOns" class="w-full" variant="info">
+                  Proceed to Add-ons
+                </VButton>
               </div>
+            </div>
+            <div v-else class="text-center p-8 bg-gray-50 rounded-lg">
+              <p class="text-gray-500">Please search for a vehicle to see available options.</p>
             </div>
           </div>
         </div>
-
-        <div v-if="currentStep === 2">
-          <VBookingStep2AddOns
-            v-model="selectedAddOns"
-            @previous="goBackToSearch"
-            @save="saveBooking"
-          />
-        </div>
       </div>
-    </VCard>
+
+      <div v-if="currentStep === 2">
+        <VBookingStep2AddOns
+          v-model="selectedAddOns"
+          @previous="goBackToSearch"
+          @save="saveBooking"
+        />
+      </div>
+    </div>
   </div>
 </template>
