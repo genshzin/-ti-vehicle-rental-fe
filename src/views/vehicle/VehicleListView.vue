@@ -125,13 +125,6 @@ onMounted(() => {
           >
             Add A New Vehicle
           </VButton>
-
-          <VButton 
-            variant="success"
-            class="sm:order-4 lg:order-2"
-          >
-            Statistics
-          </VButton>
         </div>
 
         <div class="flex flex-col sm:flex-row gap-4 lg:flex-1 lg:justify-end">

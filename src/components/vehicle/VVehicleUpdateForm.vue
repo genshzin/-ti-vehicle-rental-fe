@@ -70,6 +70,7 @@ const locationOptions = computed(() =>
 const statusOptions = [
   { label: 'Available', value: 'Available' },
   { label: 'Unavailable', value: 'Unavailable' },
+  { label: "In Use", value: "In Use" },
 ]
 
 const handleCancel = () => {

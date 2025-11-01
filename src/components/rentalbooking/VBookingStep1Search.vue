@@ -34,13 +34,6 @@ watch(() => props.modelValue, (newValue) => {
 }, { deep: true })
 
 const handleSearch = () => {
-  if (!props.modelValue.pickUpLocation || 
-      !props.modelValue.dropOffLocation || 
-      !props.modelValue.pickUpTime || 
-      !props.modelValue.dropOffTime ||
-      !props.modelValue.capacityNeeded) {
-    return
-  }
   emit('search', props.modelValue)
 }
 
