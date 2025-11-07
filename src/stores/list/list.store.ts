@@ -2,6 +2,7 @@ import { defineStore } from 'pinia';
 import axios from 'axios';
 import { toast } from 'vue-sonner';
 import type { LocationList, AddOnList, RentalVendorList } from '../../interfaces/list.interface';
+import type { CommonResponseInterface } from '../../interfaces/common.response.interface';
 
 const baseListUrl = import.meta.env.VITE_API_URL + '/list';
 
@@ -26,11 +27,10 @@ export const useListStore = defineStore('list', {
   }),
   actions: {
     async fetchLocations() {
-      
       this.loading = true;
       try {
-        const response = await axios.get<LocationList>(`${baseListUrl}/locations`);
-        this.locations = response.data;
+        const response = await axios.get<CommonResponseInterface<LocationList>>(`${baseListUrl}/locations`);
+        this.locations = response.data.data;
       } catch (error) {
         this.error = error instanceof Error ? error.message : 'Unknown error';
         toast.error(`Error memuat lokasi: ${this.error}`);
@@ -43,8 +43,8 @@ export const useListStore = defineStore('list', {
     async fetchAddOns() {
       this.loading = true;
       try {
-        const response = await axios.get<AddOnList>(`${baseListUrl}/add-ons`);
-        this.addOns = response.data;
+        const response = await axios.get<CommonResponseInterface<AddOnList>>(`${baseListUrl}/add-ons`);
+        this.addOns = response.data.data;
       } catch (error) {
         this.error = error instanceof Error ? error.message : 'Unknown error';
         toast.error(`Error memuat add-ons: ${this.error}`);
@@ -57,8 +57,8 @@ export const useListStore = defineStore('list', {
     async fetchRentalVendors() {
       this.loading = true;
       try {
-        const response = await axios.get<RentalVendorList>(`${baseListUrl}/rental-vendors`);
-        this.rentalVendors = response.data;
+        const response = await axios.get<CommonResponseInterface<RentalVendorList>>(`${baseListUrl}/rental-vendors`);
+        this.rentalVendors = response.data.data;
       } catch (error) {
         this.error = error instanceof Error ? error.message : 'Unknown error';
         toast.error(`Error memuat vendor: ${this.error}`);

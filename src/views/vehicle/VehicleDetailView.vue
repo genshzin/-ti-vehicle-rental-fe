@@ -15,9 +15,12 @@ const vehicleStore = useVehicleStore()
 const showDeleteConfirm = ref(false)
 const showDeleteSuccess = ref(false)
 
-onMounted(() => {
+onMounted(async () => {
   if (route.params.id) {
-    vehicleStore.getVehicleById(route.params.id as string)
+    const vehicle = await vehicleStore.getVehicleById(route.params.id as string)
+    if (!vehicle) {
+      router.push({ name: 'NotFound' })
+    }
   }
 })
 
@@ -57,7 +60,7 @@ function goBackFromSuccess() {
       <template #header>
         <div class="flex justify-between items-center">
           <div class="text-xl font-semibold">Vehicle Details</div>
-          <div class="flex gap-2">
+          <div class="flex gap-2" v-if="vehicle?.status?.toLowerCase() !== 'in use'">
             <VButton variant="success" @click="handleUpdate">Update Vehicle Details</VButton>
             <VButton variant="danger" @click="openDeleteConfirm">Delete Vehicle</VButton>
           </div>

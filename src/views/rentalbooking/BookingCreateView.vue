@@ -99,7 +99,7 @@ const stepTitle = computed(() => {
 <template>
   <div class="min-h-screen bg-gray-50 py-8">
     <div class="max-w-2xl mx-auto p-6 bg-white rounded-lg shadow">
-      <h1 class="text-2xl font-bold text-green-600 mb-6 pb-2 border-b">Create a New Booking</h1>
+      <h1 class="text-2xl font-bold text-green-600 mb-6 pb-2 border-b border-black">Create a New Booking</h1>
 
       <div v-if="currentStep === 1">
         <div class="space-y-8">

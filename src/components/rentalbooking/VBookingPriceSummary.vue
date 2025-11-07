@@ -27,7 +27,7 @@ const rentalDays = computed(() => {
 
 <template>
   <div class="border rounded-lg p-4 space-y-2">
-    <h3 class="text-lg font-semibold border-b pb-2 mb-2">Booking Price Details</h3>
+    <h3 class="text-lg font-semibold border-b border-black pb-2 mb-2">Booking Price Details</h3>
     <div class="flex justify-between text-sm">
       <span>Price per Day ({{ rentalDays }} day(s))</span>
       <span>{{ formatCurrency(totalPrice) }}</span>

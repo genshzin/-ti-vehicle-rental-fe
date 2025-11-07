@@ -76,7 +76,7 @@ const columns: any[] = [
   }),
   columnHelper.accessor('capacity', {
     header: 'Capacity',
-    cell: info => `${info.getValue()} seats`,
+    cell: info => info.getValue(),
   }),
   columnHelper.accessor('status', {
     header: 'Status',

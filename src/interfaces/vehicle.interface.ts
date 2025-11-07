@@ -1,6 +1,3 @@
-/**
- * Data utama untuk satu Kendaraan (Vehicle).
- */
 export interface Vehicle {
   id: string;
   rentalVendorId: number;
@@ -18,9 +15,7 @@ export interface Vehicle {
   status: string;
 }
 
-/**
- * Payload (body) untuk POST /vehicles/create
- */
+
 export interface VehicleCreateRequest {
   rentalVendorName: string;
   type: string;
@@ -35,9 +30,7 @@ export interface VehicleCreateRequest {
   price: number;
 }
 
-/**
- * Payload (body) untuk PUT /vehicles/{id}/update
- */
+
 export interface VehicleUpdateRequest {
   type: string;
   brand: string;
@@ -53,9 +46,7 @@ export interface VehicleUpdateRequest {
   status: string;
 }
 
-/**
- * Payload (body) untuk POST /vehicles/search
- */
+
 export interface VehicleSearchRequest {
   pickUpLocation: string;
   dropOffLocation: string;
@@ -66,10 +57,7 @@ export interface VehicleSearchRequest {
   includeDriver: boolean;
 }
 
-/**
- * Tipe data untuk item di dalam array 'data'
- * dari response POST /vehicles/search
- */
+
 export interface AvailableVehicle {
   id: string;
   type: string;

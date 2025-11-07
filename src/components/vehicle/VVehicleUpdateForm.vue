@@ -54,23 +54,41 @@ watch(
 )
 
 const vendorOptions = computed(() =>
-  listStore.rentalVendors.map((name: string) => ({
-    label: name,
-    value: name,
+  listStore.rentalVendors.map((vendor) => ({
+    label: vendor.name,
+    value: vendor.name,
   }))
 )
 
-const locationOptions = computed(() =>
-  listStore.locations.map((name: string) => ({
+const locationOptions = computed(() => {
+  const selectedVendor = listStore.rentalVendors.find(v => v.name === form.value.rentalVendorName);
+  const locations = selectedVendor ? selectedVendor.listOfLocations : [];
+  return locations.map((name: string) => ({
     label: name,
     value: name,
-  }))
+  }));
+});
+
+// Watch untuk reset location ketika vendor berubah
+watch(
+  () => form.value.rentalVendorName,
+  (newVendor, oldVendor) => {
+    if (newVendor !== oldVendor && form.value.location) {
+      // Cek apakah location yang dipilih sebelumnya tersedia di vendor baru
+      const selectedVendor = listStore.rentalVendors.find(v => v.name === newVendor);
+      const availableLocations = selectedVendor ? selectedVendor.listOfLocations : [];
+      
+      // Reset location jika tidak tersedia di vendor baru
+      if (!availableLocations.includes(form.value.location)) {
+        form.value.location = '';
+      }
+    }
+  }
 )
 
 const statusOptions = [
   { label: 'Available', value: 'Available' },
   { label: 'Unavailable', value: 'Unavailable' },
-  { label: "In Use", value: "In Use" },
 ]
 
 const handleCancel = () => {
@@ -95,7 +113,7 @@ const handleSave = async () => {
 
 <template>
   <div class="max-w-2xl mx-auto p-6 bg-white rounded-lg shadow">
-    <h1 class="text-2xl font-bold text-green-600 mb-6 pb-2 border-b">Update Vehicle</h1>
+    <h1 class="text-2xl font-bold text-green-600 mb-6 pb-2 border-b border-black">Update Vehicle</h1>
     
     <form @submit.prevent="handleSave" class="space-y-6">
         
@@ -162,7 +180,8 @@ const handleSave = async () => {
         <VSelect
           v-model="form.location"
           :options="locationOptions"
-          placeholder="-- Select a Location --"
+          :disabled="!form.rentalVendorName"
+          :placeholder="!form.rentalVendorName ? '-- Select Rental Vendor First --' : '-- Select a Location --'"
         />
       </div>
 

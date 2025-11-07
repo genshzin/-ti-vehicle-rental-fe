@@ -1,13 +1,3 @@
-
-/**
- * Mewakili data utama satu Booking.
- * Digunakan di:
- * - GET /bookings
- * - GET /bookings/{id}
- * - Response dari POST /bookings/create
- * - Response dari PUT /bookings/{id}/update
- * - Response dari PUT /bookings/update-addons
- */
 export interface Booking {
   id: string;              
   vehicleId: string;
@@ -23,11 +13,7 @@ export interface Booking {
   capacityNeeded: number;
 }
 
-/**
- * Payload (body) untuk membuat booking baru.
- * Digunakan di:
- * - POST /bookings/create
- */
+
 export interface BookingCreateRequest {
   vehicleId: string;
   pickUpLocation: string;
@@ -41,11 +27,7 @@ export interface BookingCreateRequest {
   baseTotalPrice: number;
 }
 
-/**
- * Payload (body) untuk memperbarui booking.
- * Digunakan di:
- * - PUT /bookings/{id}/update
- */
+
 export interface BookingUpdateRequest {
   vehicleId: string;
   pickUpLocation: string;
@@ -58,31 +40,17 @@ export interface BookingUpdateRequest {
   baseTotalPrice: number; 
 }
 
-/**
- * Payload (body) untuk memperbarui add-ons booking.
- * Digunakan di:
- * - PUT /bookings/update-addons
- */
 export interface BookingAddOnsUpdateRequest {
   bookingId: string;
   addOns: string[];
 }
 
-/**
- * Payload (body) untuk memperbarui status booking.
- * Digunakan di:
- * - PUT /bookings/update-status
- */
+
 export interface BookingStatusUpdateRequest {
   bookingId: string;
   newStatus: string; 
 }
 
-/**
- * Tipe data untuk satu item dalam response chart.
- * Digunakan di:
- * - GET /bookings/chart
- */
 export interface BookingChartItem {
   label: string;     
   totalBookings: number; 

@@ -20,7 +20,11 @@ const showDeleteSuccess = ref(false)
 
 onMounted(async () => {
   if (route.params.id) {
-    await bookingStore.getBookingById(route.params.id as string)
+    const booking = await bookingStore.getBookingById(route.params.id as string)
+    if (!booking) {
+      router.push({ name: 'NotFound' })
+      return
+    }
     await listStore.fetchAddOns()
   }
 })
@@ -36,8 +40,7 @@ const formatDateTime = (isoString: string) => {
     year: 'numeric',
     hour: '2-digit',
     minute: '2-digit',
-    hour12: false,
-    timeZone: 'UTC'
+    hour12: false
   }).replace(',', '')
 }
 
@@ -104,11 +107,11 @@ function goToVehicleDetail(vehicleId: string) {
       <template #header>
         <div class="flex justify-between items-center">
           <div class="text-xl font-semibold">Booking Details</div>
-          <div class="flex gap-2">
-            <VButton variant="success" @click="handleUpdateBooking">Update Booking Details</VButton>
-            <VButton variant="info" @click="handleUpdateAddOns">Update Add-Ons</VButton>
+          <div class="flex gap-2" v-if="booking && (booking.status === 'Upcoming' || booking.status === 'Ongoing')">
+            <VButton v-if="booking.status === 'Upcoming'" variant="success" @click="handleUpdateBooking">Update Booking Details</VButton>
+            <VButton v-if="booking.status === 'Upcoming'" variant="info" @click="handleUpdateAddOns">Update Add-Ons</VButton>
             <VButton variant="secondary" @click="handleUpdateStatus">Update Status</VButton>
-            <VButton variant="danger" @click="handleCancelBooking">Cancel Booking</VButton>
+            <VButton v-if="booking.status === 'Upcoming'" variant="danger" @click="handleCancelBooking">Cancel Booking</VButton>
           </div>
         </div>
       </template>

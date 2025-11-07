@@ -11,6 +11,7 @@ import BookingUpdateDetailsView from '../views/rentalbooking/BookingUpdateDetail
 import BookingUpdateStatusView from '../views/rentalbooking/BookingUpdateStatusView.vue'
 import BookingUpdateAddOnsView from '../views/rentalbooking/BookingUpdateAddOnsView.vue'
 import BookingStatisticsView from '../views/rentalbooking/BookingStatisticsView.vue'
+import NotFoundView from '../views/NotFoundView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -74,6 +75,11 @@ const router = createRouter({
       path: '/bookings/statistics',
       name: 'BookingStatistics',
       component: BookingStatisticsView,
+    },
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'NotFound',
+      component: NotFoundView,
     },
   ],
 })
