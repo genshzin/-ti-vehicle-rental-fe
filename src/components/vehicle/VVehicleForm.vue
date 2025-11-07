@@ -140,7 +140,7 @@ const handleSave = async () => {
         <label class="block text-sm font-bold text-green-600 mb-2">Production Year</label>
         <VInput
           v-model="form.productionYear"
-          placeholder="e.g., 2023"
+          placeholder="e.g., 2025"
           type="number"
         />
       </div>
@@ -159,7 +159,7 @@ const handleSave = async () => {
         <label class="block text-sm font-bold text-green-600 mb-2">License Plate</label>
         <VInput
           v-model="form.licencePlate"
-          placeholder="e.g., AB 1234 CD"
+          placeholder="e.g., AB1234CD"
           type="text"
         />
       </div>
